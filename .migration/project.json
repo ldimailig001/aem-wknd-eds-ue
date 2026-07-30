@@ -1,0 +1,11 @@
+{
+  "type": "xwalk",
+  "sites": {
+    "aem-wknd-eds-ue": {
+      "previewOrg": "ldimailig001",
+      "previewSite": "aem-wknd-eds-ue",
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json",
+      "baseUrl": "https://www.wknd.site/us/en.html"
+    }
+  }
+}

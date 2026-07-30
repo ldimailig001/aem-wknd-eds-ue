@@ -1,0 +1,39 @@
+{
+  "variantName": "columns-featured",
+  "baseBlock": "columns",
+  "version": "1.0.0",
+  "created": "2026-07-30T05:30:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.wknd.site/us/en.html",
+    "originPage": "WKND homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "grey",
+    "density": "spacious",
+    "purpose": "feature",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + (eyebrow + heading + description + CTA)",
+    "buttonCount": 1,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "featured article / featured content callouts",
+      "two-column image-and-text promotional sections",
+      "side-by-side single-item highlights on a tinted background"
+    ],
+    "notSuitableFor": [
+      "repeating sets of items (use a cards variant)",
+      "top-of-page hero banners",
+      "plain multi-column text without an image"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/us/en"],
+    "reuseCount": 1,
+    "lastUsed": "2026-07-30T05:30:00.000Z"
+  }
+}

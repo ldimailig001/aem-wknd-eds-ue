@@ -1,27 +1,101 @@
+/* Cards block -- visual design migrated from WKND .image-list.list
+   Source DOM: ul.cmp-image-list > li > article > a(image) + a(title) + span(desc)
+   EDS DOM:    .cards > ul > li > .cards-card-image (picture) + .cards-card-body (h3>a + p)
+   Values extracted from source computed styles (see migration-work/cards-extracted.css). */
+
 .cards > ul {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(257px, 1fr));
-  gap: 24px;
+  grid-template-columns: 1fr;
+
+  /* row-gap 32px (li margin-bottom), column-gap 14px (li right padding) on source */
+  gap: 32px 14px;
+}
+
+@media (width >= 600px) {
+  .cards > ul {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width >= 900px) {
+  .cards > ul {
+    /* ~260px cards wrapping in the 1200px section -> 4 across, matches source flex-wrap */
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
 }
 
 .cards > ul > li {
-  border: 1px solid #dadada;
-  background-color: var(--background-color);
+  /* source cards have no card chrome: transparent, no border/radius/shadow */
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 0;
+  padding: 0;
 }
 
-.cards .cards-card-body {
-  margin: 16px;
-}
-
+/* --- Image --- */
 .cards .cards-card-image {
   line-height: 0;
 }
 
-.cards > ul > li img {
+.cards .cards-card-image p {
+  margin: 0;
+  line-height: 0;
+}
+
+.cards .cards-card-image img {
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  height: auto;
+  aspect-ratio: 13 / 10; /* source 260x200 */
   object-fit: cover;
+  border-radius: 0;
+}
+
+/* --- Body --- */
+.cards .cards-card-body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Title (h3 > a). Source: Source Sans Pro, 18px/27px, 600, uppercase, dark, no underline */
+.cards .cards-card-body h3 {
+  margin: 2px 0 0;
+  font-family: var(--body-font-family);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 27px;
+  text-transform: uppercase;
+  color: var(--text-color);
+}
+
+.cards .cards-card-body h3 a:any-link {
+  color: var(--text-color);
+  font: inherit;
+  text-transform: inherit;
+  text-decoration: none;
+}
+
+.cards .cards-card-body h3 a:hover {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* Description (p). Source: 14px/21px, rgb(105,105,105), uppercase, margin-top 16px,
+   single-line truncation with ellipsis -> handles variable text length gracefully. */
+.cards .cards-card-body p {
+  margin: 16px 0 0;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 21px;
+  color: rgb(105 105 105);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
