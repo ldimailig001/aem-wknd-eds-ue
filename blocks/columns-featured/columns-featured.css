@@ -1,0 +1,123 @@
+/* columns-featured -- "Featured Article" teaser.
+   Values extracted from source computed styles (wknd.site featured teaser).
+   Decorated EDS DOM:
+   .columns-featured > div (row)
+     > div.columns-featured-img-col > picture > img   (image cell)
+     > div                                            (content cell: p eyebrow, h2, p desc, p>a CTA)
+*/
+
+/* ---- Layout (mobile-first: stacked, image on top) ---- */
+.columns-featured > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.columns-featured > div > .columns-featured-img-col {
+  order: 0;
+  padding: 0;
+}
+
+.columns-featured > div > div {
+  order: 1;
+}
+
+.columns-featured img {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* ---- Content cell (the non-image cell): light-grey padded panel ---- */
+.columns-featured > div > div:not(.columns-featured-img-col) {
+  background-color: rgb(235 235 235);
+  padding: 40px 24px;
+  color: var(--text-color);
+}
+
+/* description paragraphs (base p style in content cell) */
+.columns-featured > div > div:not(.columns-featured-img-col) p {
+  margin: 0;
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24.5px;
+  color: var(--text-color);
+}
+
+/* eyebrow "Featured Article" (first paragraph) */
+.columns-featured > div > div:not(.columns-featured-img-col) p:first-child {
+  margin: 0 0 13.5px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 45px;
+}
+
+/* title */
+.columns-featured > div > div:not(.columns-featured-img-col) h2 {
+  margin: 18px 0;
+  font-family: var(--heading-font-family);
+  font-size: 36px;
+  font-weight: 400;
+  line-height: 54px;
+  color: var(--text-color);
+}
+
+/* CTA container (EDS wraps standalone p>a) */
+.columns-featured > div > div:not(.columns-featured-img-col) .button-container,
+.columns-featured > div > div:not(.columns-featured-img-col) p:last-child {
+  margin: 18px 0 0;
+}
+
+/* CTA -- override global plain-link button reset: yellow pill-less button */
+.columns-featured a,
+.columns-featured a.button:any-link {
+  display: inline-block;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  padding: 14px 35px;
+  background-color: rgb(255 234 0);
+  color: var(--text-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.columns-featured a.button:any-link:hover {
+  background-color: rgb(230 211 0);
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+/* ---- Desktop: two columns, image (2fr) left + content (1fr) right ---- */
+@media (width >= 900px) {
+  .columns-featured > div {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .columns-featured > div > .columns-featured-img-col {
+    order: 0;
+    flex: 2 1 0%;
+    display: flex;
+  }
+
+  .columns-featured > div > .columns-featured-img-col picture {
+    display: block;
+    width: 100%;
+  }
+
+  .columns-featured > div > .columns-featured-img-col img {
+    height: 100%;
+  }
+
+  .columns-featured > div > div:not(.columns-featured-img-col) {
+    order: 1;
+    flex: 1 1 0%;
+    padding: 63px 36px 36px;
+  }
+}

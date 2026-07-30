@@ -1,0 +1,40 @@
+{
+  "variantName": "cards-article",
+  "baseBlock": "cards",
+  "version": "1.0.0",
+  "created": "2026-07-30T05:30:00.000Z",
+  "sourceContext": {
+    "originUrl": "https://www.wknd.site/us/en.html",
+    "originPage": "WKND homepage",
+    "blockPosition": "middle"
+  },
+  "visualCharacteristics": {
+    "colorScheme": "light",
+    "density": "spacious",
+    "purpose": "article",
+    "imagePattern": "large"
+  },
+  "contentPattern": {
+    "structure": "image + title + description",
+    "buttonCount": 0,
+    "imageCount": 1
+  },
+  "reuseGuidance": {
+    "suitableFor": [
+      "grids of article/blog teasers",
+      "adventure/trip listing grids",
+      "any four-across set of image + title + description cards"
+    ],
+    "notSuitableFor": [
+      "single featured item (use a columns variant)",
+      "icon-only feature lists without imagery",
+      "interactive/rotating galleries (use a carousel variant)"
+    ]
+  },
+  "usage": {
+    "pagesUsing": ["/us/en"],
+    "reuseCount": 2,
+    "reuseNote": "Used twice on the homepage: 'Recent Articles' grid and 'Where do you want to go?' adventures grid.",
+    "lastUsed": "2026-07-30T05:30:00.000Z"
+  }
+}

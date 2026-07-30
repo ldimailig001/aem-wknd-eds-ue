@@ -1,0 +1,36 @@
+{
+  "metadata": {
+    "projectType": "xwalk"
+  },
+  "templates": [
+    {
+      "name": "homepage",
+      "urls": [
+        "https://www.wknd.site/us/en.html"
+      ],
+      "representativeUrl": "https://www.wknd.site/us/en.html",
+      "coverageGaps": [],
+      "description": "WKND homepage with hero carousel, featured article teaser, article card lists, adventure teaser, and adventure card list",
+      "blocks": [
+        {
+          "name": "carousel-hero",
+          "instances": [
+            ".carousel.cmp-carousel--hero"
+          ]
+        },
+        {
+          "name": "columns-featured",
+          "instances": [
+            ".teaser.cmp-teaser--featured"
+          ]
+        },
+        {
+          "name": "cards",
+          "instances": [
+            ".image-list.list"
+          ]
+        }
+      ]
+    }
+  ]
+}
